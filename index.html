@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 44V22l12 10L32 14l12 18 12-10v22z' fill='none' stroke='%23c9a227' stroke-width='4'/%3E%3Cpath d='M8 52h48' stroke='%23c9a227' stroke-width='4'/%3E%3C/svg%3E">
+<title>Tiiezhu · Cailin — CV &amp; Portofolio</title>
+<meta name="description" content="CV dan portofolio Tiiezhu di bawah brand Cailin: bot Telegram, API publik, game web, dan animasi yang dibangun serta dirawat sendiri dari ponsel, tanpa PC.">
+<meta property="og:title" content="Tiiezhu · Cailin — CV &amp; Portofolio">
+<meta property="og:description" content="Bot Telegram, API publik, game web, dan animasi Cailin — dibangun dan dirawat sendiri dari ponsel, tanpa PC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tiiezhu.github.io/">
+<meta property="og:image" content="https://tiiezhu.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#12100c; --panel:#171410; --ink:#f2ede2; --muted:#b3a98f;
+  --gold:#c9a227; --gold-soft:#e6c65c; --line:#2e2819; --line-soft:#211d13;
+  --serif:"Marcellus",Georgia,serif; --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:clip}
+a{color:var(--gold-soft)}
+:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px}
+button{font:inherit;min-height:44px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(10,9,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+.bar{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap;padding:6px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);
+  letter-spacing:.28em;font-size:1.02rem;margin-right:auto;min-height:44px}
+.brand svg{flex:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--gold-soft)}
+#fxToggle{background:transparent;border:1px solid var(--gold);color:var(--gold-soft);border-radius:999px;
+  padding:8px 16px;font-size:.88rem;font-weight:700}
+#fxToggle[aria-pressed="false"]{border-color:var(--line);color:var(--muted)}
+
+/* ---------- hero / parallax ---------- */
+.hero{position:relative;overflow:clip;padding:72px 0 64px;border-bottom:1px solid var(--line-soft)}
+.hero-ghost{position:absolute;top:6%;right:-2%;font-family:var(--serif);font-size:clamp(7rem,24vw,19rem);
+  line-height:1;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.28);
+  pointer-events:none;user-select:none;will-change:transform}
+.hero-ring{position:absolute;right:6%;bottom:-190px;width:420px;height:420px;border:1px solid rgba(201,162,39,.35);
+  border-radius:50%;pointer-events:none;will-change:transform}
+.hero-ring::after{content:"";position:absolute;inset:56px;border:1px solid rgba(201,162,39,.2);border-radius:50%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+.hero .who{font-family:var(--mono);color:var(--gold-soft);font-size:.9rem;letter-spacing:.14em;margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,10vw,6.8rem);line-height:1.02;margin:0;text-wrap:balance}
+h1 .amp{color:var(--gold)}
+.lead{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--muted);max-width:34em;margin:26px 0 0;text-wrap:pretty}
+.lead strong{color:var(--ink);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:999px;
+  border:1px solid var(--gold);color:var(--gold-soft);text-decoration:none;font-weight:700}
+.btn.solid{background:var(--gold);color:#171204}
+.btn.quiet{border-color:var(--line);color:var(--ink)}
+.btn:hover{border-color:var(--gold-soft)}
+.domains{background:var(--bg2);border:1px solid var(--line);padding:22px 22px 14px;position:relative;will-change:transform}
+.domains h2{font-family:var(--mono);font-weight:500;font-size:.8rem;letter-spacing:.18em;color:var(--muted);margin:0 0 14px}
+.domains ul{list-style:none;margin:0;padding:0}
+.domains li{padding:12px 0;border-top:1px solid var(--line-soft)}
+.domains .d{font-family:var(--mono);font-size:1rem;color:var(--ink);word-break:break-all}
+.domains .s{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.domains .s b{color:var(--gold-soft);font-weight:700}
+
+/* ---------- section scaffolding ---------- */
+section{padding:76px 0}
+.sec-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5.4vw,3.2rem);margin:0;line-height:1.1}
+.sec-head p{color:var(--muted);margin:0;max-width:36em}
+
+/* reveal (only when effects on; readable without JS) */
+html.fx .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.fx .reveal.in{opacity:1;transform:none}
+
+/* ---------- pinned horizontal projects ---------- */
+.hwrap{padding:0;border-bottom:1px solid var(--line-soft)}
+.hsticky{padding:64px 0 56px}
+.h-head{max-width:1180px;margin:0 auto;padding:0 20px}
+.h-meta{display:flex;align-items:center;gap:16px;margin-top:18px;color:var(--muted);font-family:var(--mono);font-size:.85rem}
+.h-bar{flex:1;height:2px;background:var(--line-soft);overflow:hidden}
+.h-bar i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.htrack{display:grid;gap:20px;max-width:1180px;margin:34px auto 0;padding:0 20px}
+.panel{position:relative;overflow:clip;background:var(--panel);border:1px solid var(--line);padding:34px 30px 30px}
+.panel .ghost{position:absolute;right:-8px;top:-34px;font-family:var(--serif);font-size:11rem;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(201,162,39,.22);pointer-events:none;user-select:none}
+.panel .kind{font-family:var(--mono);color:var(--gold-soft);font-size:.82rem;letter-spacing:.16em;margin:0 0 12px}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.12;margin:0 0 14px;max-width:12em}
+.panel p{color:var(--muted);max-width:30em;margin:0 0 20px}
+.panel ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0}
+.panel li{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.85rem;color:var(--muted)}
+.panel .go{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-soft);font-weight:700;text-decoration:none;
+  font-family:var(--mono);font-size:.95rem;word-break:break-all}
+.panel:nth-child(2){background:#14110a}
+.panel:nth-child(3){background:#100e0b}
+.panel:nth-child(4){background:#161209}
+
+/* effects on: pin + sideways travel */
+html.fx .hwrap{height:380vh}
+html.fx .hsticky{position:sticky;top:0;height:100svh;padding:92px 0 34px;display:flex;flex-direction:column;overflow:clip}
+html.fx .htrack{display:flex;gap:22px;max-width:none;margin:30px 0 0;padding:0 max(20px,calc((100vw - 1180px)/2));
+  width:max-content;flex:1;min-height:0;will-change:transform}
+html.fx .panel{width:min(640px,84vw);flex:none;display:flex;flex-direction:column;justify-content:center}
+html.fx .panel .go{align-self:flex-start}
+
+/* ---------- other projects: editorial rows ---------- */
+.rows{border-top:1px solid var(--line-soft)}
+.row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px 36px;padding:28px 4px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.row h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;margin:0}
+.row p{color:var(--muted);margin:0;max-width:38em}
+.row .meta{font-family:var(--mono);font-size:.85rem;color:var(--gold-soft);text-align:right;word-break:break-all}
+.row .meta a{color:var(--gold-soft);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.row .meta a:hover{text-decoration:underline}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.skills h3{font-family:var(--mono);font-weight:500;font-size:.82rem;letter-spacing:.18em;color:var(--gold-soft);margin:0 0 16px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{font-family:var(--serif);font-size:1.35rem;padding:10px 0;border-top:1px solid var(--line-soft)}
+
+/* ---------- cara kerja: sticky statement ---------- */
+.work{border-top:1px solid var(--line-soft);background:var(--bg2)}
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.work-sticky{position:sticky;top:96px}
+.work-sticky h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:0 0 18px;text-wrap:balance}
+.work-sticky p{color:var(--muted);max-width:30em;margin:0}
+.principles{list-style:none;margin:0;padding:0;counter-reset:pr}
+.principles li{padding:26px 0;border-top:1px solid var(--line-soft)}
+.principles li:first-child{border-top:0;padding-top:6px}
+.principles h3{margin:0 0 6px;font-size:1.12rem}
+.principles p{color:var(--muted);margin:0;max-width:36em}
+.now{margin-top:30px;border:1px solid var(--line);background:var(--panel);padding:24px}
+.now h3{font-family:var(--mono);font-weight:500;font-size:.82rem;letter-spacing:.18em;color:var(--gold-soft);margin:0 0 10px}
+.now p{color:var(--muted);margin:0}
+.now p strong{color:var(--ink)}
+
+/* ---------- contact / footer ---------- */
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+.contact .sub{color:var(--muted);max-width:34em;margin:0 0 36px}
+.links{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-soft)}
+.links a{display:flex;justify-content:space-between;gap:18px;align-items:baseline;flex-wrap:wrap;
+  padding:20px 4px;border-bottom:1px solid var(--line-soft);text-decoration:none;color:var(--ink);min-height:44px}
+.links a:hover{color:var(--gold-soft)}
+.links .what{font-family:var(--serif);font-size:1.4rem}
+.links .where{font-family:var(--mono);font-size:.9rem;color:var(--muted);word-break:break-all}
+footer{border-top:1px solid var(--line-soft);padding:34px 0 52px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center}
+.foot p{margin:0;max-width:52em}
+#open404{background:none;border:0;color:var(--gold-soft);text-decoration:underline;padding:10px 4px;font-size:.9rem}
+
+/* ---------- draf 404 (untuk 404.html GitHub Pages) ---------- */
+dialog#notfound{border:1px solid var(--gold);background:var(--bg2);color:var(--ink);max-width:min(560px,92vw);
+  padding:44px 36px;text-align:left}
+dialog#notfound::backdrop{background:rgba(0,0,0,.78)}
+dialog#notfound .code{font-family:var(--serif);font-size:5rem;line-height:1;color:var(--gold);margin:0}
+dialog#notfound h2{font-family:var(--serif);font-weight:400;font-size:1.8rem;margin:14px 0 8px}
+dialog#notfound p{color:var(--muted);margin:0 0 26px}
+dialog#notfound form{display:flex;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .skills{grid-template-columns:1fr;gap:34px}
+  .work-grid{grid-template-columns:1fr;gap:36px}
+  .work-sticky{position:static}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row .meta{text-align:left}
+  nav{display:none}
+  .hero{padding:52px 0 52px}
+  section{padding:56px 0}
+  html.fx .hsticky{padding-top:84px}
+  .panel{padding:28px 22px 24px}
+  .panel .ghost{font-size:8rem;top:-22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#atas" aria-label="Cailin, ke atas">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V22l12 10L32 14l12 18 12-10v22z" fill="none" stroke="#c9a227" stroke-width="3.5"/><path d="M8 52h48" stroke="#c9a227" stroke-width="3.5"/></svg>
+      CAILIN
+    </a>
+    <nav aria-label="Bagian halaman">
+      <a href="#proyek">Proyek unggulan</a>
+      <a href="#lainnya">Proyek lain</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <button id="fxToggle" type="button" aria-pressed="true" hidden>Efek: Nyala</button>
+  </div>
+</header>
+
+<main id="atas">
+
+  <!-- HERO + PARALLAX -->
+  <div class="hero">
+    <div class="hero-ghost" data-par="0.18" aria-hidden="true">CAILIN</div>
+    <div class="hero-ring" data-par="-0.10" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="who">CV &amp; PORTOFOLIO · INDONESIA</p>
+        <h1>Tiiezhu <span class="amp">·</span> Cailin</h1>
+        <p class="lead">Pengembang independen yang membangun <strong>bot Telegram, API publik, game web, dan animasi</strong> — dari ide sampai live, lalu dirawat sendiri setiap hari. Semuanya dikerjakan dari ponsel, tanpa PC.</p>
+        <div class="cta">
+          <a class="btn solid" href="#proyek">Lihat proyek</a>
+          <a class="btn" href="https://github.com/Tiiezhu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <aside class="domains" data-par="0.06" aria-label="Domain yang dimiliki">
+        <h2>DOMAIN YANG DIMILIKI</h2>
+        <ul>
+          <li><span class="d">cailin-ai.cv</span><span class="s">Rumah portofolio ini. <b>Prototipe</b> — belum dipasang di domainnya.</span></li>
+          <li><span class="d">cailin.cyou</span><span class="s">Dashboard MEDUSA GUARD direncanakan di <b>dashboard.cailin.cyou</b>.</span></li>
+          <li><span class="d">tiiezhu.my.id</span><span class="s">Tiiezhu API, <b>sudah live</b> dan dipakai publik.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PINNED + HORIZONTAL SCROLL: PROYEK UNGGULAN -->
+  <section class="hwrap" id="proyek" aria-label="Proyek unggulan">
+    <div class="hsticky">
+      <div class="h-head">
+        <div class="sec-head">
+          <h2>Proyek unggulan</h2>
+          <p>Empat karya utama yang sudah live. Gulir ke bawah, panelnya bergerak menyamping.</p>
+        </div>
+        <div class="h-meta" aria-hidden="true">
+          <span id="hCount">1 / 4</span>
+          <span class="h-bar"><i id="hBar"></i></span>
+          <span>GULIR</span>
+        </div>
+      </div>
+      <div class="htrack" id="hTrack">
+        <article class="panel">
+          <span class="ghost" aria-hidden="true">A</span>
+          <p class="kind">API PUBLIK</p>
+          <h3>Tiiezhu API</h3>
+          <p>API publik di tiiezhu.my.id: downloader, temp mail, verifikasi email, dan layanan Telegram, lengkap dengan sistem member, kuota, dan dokumentasi endpoint.</p>
+          <ul><li>Downloader</li><li>Temp mail</li><li>Verifikasi email</li><li>Member &amp; kuota</li></ul>
+          <span class="go">tiiezhu.my.id</span>
+        </article>
+        <article class="panel">
+          <span class="ghost" aria-hidden="true">F</span>
+          <p class="kind">BOT TELEGRAM PUBLIK</p>
+          <h3>Free Tools Bot</h3>
+          <p>Bot alat bantu harian di Telegram: unduh media, temp mail, verifikasi email, HD foto dan video, serta utilitas lain. Anti-clone dan dipantau 24 jam.</p>
+          <ul><li>Unduh media</li><li>HD foto/video</li><li>Utilitas harian</li><li>Anti-clone</li></ul>
+          <span class="go">@freetools_app_bot</span>
+        </article>
+        <article class="panel">
+          <span class="ghost" aria-hidden="true">M</span>
+          <p class="kind">PENJAGA GRUP TELEGRAM</p>
+          <h3>MEDUSA GUARD</h3>
+          <p>Penjaga grup Telegram melawan spam, kata kasar, link judi, dan raid. Pengaturan per grup untuk admin, giveaway terverifikasi, Streak Duo, dwibahasa ID/EN.</p>
+          <ul><li>Anti spam &amp; raid</li><li>Giveaway</li><li>Streak Duo</li><li>ID / EN</li></ul>
+          <span class="go">@medusaguardbot</span>
+        </article>
+        <article class="panel">
+          <span class="ghost" aria-hidden="true">C</span>
+          <p class="kind">GAME WEB MULTIPLAYER</p>
+          <h3>Cute Chess</h3>
+          <p>Catur multiplayer di web lewat link atau kode: penonton asli dan penonton AI berlabel, 28 regu karakter, dwibahasa ID/EN.</p>
+          <ul><li>Link / kode</li><li>28 regu karakter</li><li>Penonton AI berlabel</li><li>ID / EN</li></ul>
+          <span class="go">catur.tiiezhu.my.id</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK LAIN -->
+  <section id="lainnya">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Proyek lain</h2>
+        <p>Bot-bot yang berjalan dan dirawat di luar empat unggulan di atas.</p>
+      </div>
+      <div class="rows">
+        <article class="row reveal">
+          <h3>HiddenMessBot</h3>
+          <p>Bot Telegram pesan anonim dengan panel pemilik untuk mengelola layanan dan hadiah.</p>
+          <span class="meta">BOT TELEGRAM</span>
+        </article>
+        <article class="row reveal">
+          <h3>Temen Curhat AI</h3>
+          <p>Bot pendengar tanpa menghakimi di Telegram. Obrolan terenkripsi dan terhapus otomatis dalam 24 jam, berjalan di Cloudflare Workers.</p>
+          <span class="meta">@temencurhat_ai_bot</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="keahlian" style="border-top:1px solid var(--line-soft)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Keahlian</h2>
+        <p>Yang dipakai untuk membangun dan merawat semuanya.</p>
+      </div>
+      <div class="skills">
+        <div class="reveal">
+          <h3>BAHASA</h3>
+          <ul><li>Rust</li><li>Python</li><li>TypeScript</li></ul>
+        </div>
+        <div class="reveal">
+          <h3>PLATFORM</h3>
+          <ul><li>Telegram Bot API</li><li>Desain REST API</li><li>Cloudflare</li><li>SQLite</li></ul>
+        </div>
+        <div class="reveal">
+          <h3>PRAKTIK</h3>
+          <ul><li>Keamanan layanan</li><li>GitHub Actions</li><li>Audit sebelum rilis</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section class="work" id="cara-kerja">
+    <div class="wrap work-grid">
+      <div class="work-sticky reveal">
+        <h2>Dibangun dari ponsel. Dirawat seperti produk beneran.</h2>
+        <p>Tidak ada PC di balik karya-karya ini. Yang ada: ponsel Android, pengujian yang ketat, dan kebiasaan merawat produk setelah rilis.</p>
+        <div class="now">
+          <h3>SEDANG DIKERJAKAN</h3>
+          <p><strong>Animasi Cailin</strong> — animasi absurd karakter Roblox R6, cerita di atas polesan. Masih dalam pengerjaan dan belum terupload.</p>
+        </div>
+      </div>
+      <ol class="principles">
+        <li class="reveal"><h3>Dari ponsel, tanpa PC</h3><p>Menulis kode, menguji, sampai merilis dilakukan dari ponsel Android. Batasan itu yang membuat semuanya harus ringan dan rapi.</p></li>
+        <li class="reveal"><h3>Audit sebelum rilis</h3><p>Setiap rilis melewati audit bug dan keamanan dulu. Yang rusak diperbaiki, bukan ditutupi.</p></li>
+        <li class="reveal"><h3>Gratis yang benar-benar berguna</h3><p>Alat gratis dibuat untuk dipakai sungguhan, bukan umpan. Kalau ada harga, harganya jujur terhadap biayanya.</p></li>
+        <li class="reveal"><h3>Dirawat setelah rilis</h3><p>Produk tidak ditinggal setelah tayang: dipantau, diperbarui, dan diperbaiki selama masih dipakai orang.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="contact" id="kontak">
+    <div class="wrap">
+      <h2 class="reveal">Lihat kodenya di GitHub.</h2>
+      <p class="sub reveal">Semua arah keluar dari halaman ini hanya satu: profil GitHub saya.</p>
+      <ul class="links reveal">
+        <li><a href="https://github.com/Tiiezhu" target="_blank" rel="noopener noreferrer"><span class="what">GitHub</span><span class="where">github.com/Tiiezhu</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Prototipe untuk <span class="mono">cailin-ai.cv</span> — belum dipasang di domain itu dan belum terhubung ke mana pun. Publikasi pertama direncanakan lewat GitHub Pages; versi produksinya memakai halaman 404 khusus.</p>
+    <button id="open404" type="button">Lihat draf halaman 404</button>
+  </div>
+</footer>
+
+<!-- Isi 404 khusus: salin blok dialog ini menjadi 404.html saat push ke GitHub Pages,
+     ganti tombol tutup dengan tautan ke "/" dan biarkan server mengembalikan status 404 asli. -->
+<dialog id="notfound" aria-labelledby="nfTitle">
+  <p class="code" aria-hidden="true">404</p>
+  <h2 id="nfTitle">Halaman ini tidak ada di istana Cailin.</h2>
+  <p>Tautan yang kamu buka mungkin sudah pindah atau memang tidak pernah ada. Kembali ke beranda untuk melihat proyek yang sudah live.</p>
+  <form method="dialog">
+    <button class="btn solid" value="home">Kembali ke beranda</button>
+    <button class="btn quiet" value="close">Tutup</button>
+  </form>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var toggle = document.getElementById("fxToggle");
+  var hwrap = document.querySelector(".hwrap");
+  var track = document.getElementById("hTrack");
+  var bar = document.getElementById("hBar");
+  var count = document.getElementById("hCount");
+  var parEls = Array.prototype.slice.call(document.querySelectorAll("[data-par]"));
+  var ticking = false;
+
+  function fxOn(){ return root.classList.contains("fx"); }
+
+  function render(){
+    ticking = false;
+    if (!fxOn()) return;
+    var y = window.scrollY || 0;
+    /* Parallax hero: lapisan bergerak beda kecepatan, transform saja. */
+    if (y < window.innerHeight * 1.4) {
+      for (var i = 0; i < parEls.length; i++) {
+        var speed = parseFloat(parEls[i].getAttribute("data-par")) || 0;
+        parEls[i].style.transform = "translate3d(0," + (y * speed).toFixed(1) + "px,0)";
+      }
+    }
+    /* Pinned horizontal: kemajuan gulir vertikal -> geser panel menyamping. */
+    var rect = hwrap.getBoundingClientRect();
+    var total = hwrap.offsetHeight - window.innerHeight;
+    if (total > 0) {
+      var p = Math.min(1, Math.max(0, -rect.top / total));
+      var maxX = Math.max(0, track.scrollWidth - window.innerWidth);
+      track.style.transform = "translate3d(" + (-p * maxX).toFixed(1) + "px,0,0)";
+      bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+      count.textContent = (Math.min(4, Math.floor(p * 4) + 1)) + " / 4";
+    }
+  }
+  function requestRender(){
+    if (!ticking) { ticking = true; window.requestAnimationFrame(render); }
+  }
+
+  function setFx(on){
+    var wasInside = false, top = 0;
+    if (hwrap) {
+      var r = hwrap.getBoundingClientRect();
+      wasInside = r.top < 0 && r.bottom > window.innerHeight;
+      top = y0() + r.top;
+    }
+    root.classList.toggle("fx", on);
+    toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    toggle.textContent = on ? "Efek: Nyala" : "Efek: Mati";
+    if (!on) {
+      track.style.transform = "";
+      bar.style.transform = "scaleX(0)";
+      count.textContent = "1 / 4";
+      parEls.forEach(function(el){ el.style.transform = ""; });
+      document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+    }
+    if (wasInside) window.scrollTo(0, Math.max(0, top));
+    requestRender();
+  }
+  function y0(){ return window.scrollY || 0; }
+
+  /* Efek nyala sejak awal supaya animasinya bisa dinilai; sakelarnya selalu terlihat. */
+  toggle.hidden = false;
+  setFx(true);
+  toggle.addEventListener("click", function(){ setFx(!fxOn()); });
+  window.addEventListener("scroll", requestRender, { passive: true });
+  window.addEventListener("resize", requestRender);
+  render();
+
+  /* Reveal saat masuk layar. */
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* Draf 404. */
+  var dlg = document.getElementById("notfound");
+  document.getElementById("open404").addEventListener("click", function(){
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  });
+  dlg.addEventListener("close", function(){
+    if (dlg.returnValue === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
